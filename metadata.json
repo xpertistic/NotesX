@@ -1,0 +1,10 @@
+{
+  "name": "NotesX",
+  "description": "Lightweight expressive note-taking app with Material 3 Expressive and Liquid Glass theming, Rambler Mode AI voice summarization, and biometric Secure Archive.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: contain;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.4);
+}
+
+/* ==========================================================================
+   iOS 26 / 28 Liquid Glass Optical & Physics Layer
+   - WebKit-first backdrop-filter + saturation/contrast boost for high-clarity lens depth
+   - Masked curved directional specular rim + micro-prismatic edge dispersion
+   - Placed inside @layer components so utility positioning (fixed/sticky/relative) stays intact
+   ========================================================================== */
+@layer components {
+  .liquid-glass-surface,
+  .liquid-glass-window,
+  .liquid-glass-button {
+    position: relative;
+    isolation: isolate;
+    background-clip: padding-box;
+  }
+
+  .liquid-glass-surface {
+    -webkit-backdrop-filter: blur(22px) saturate(215%) contrast(1.05) brightness(1.04);
+    backdrop-filter: blur(22px) saturate(215%) contrast(1.05) brightness(1.04);
+    box-shadow:
+      inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.28),
+      0 10px 28px -10px rgba(15, 23, 42, 0.16),
+      0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  }
+
+  .dark .liquid-glass-surface {
+    -webkit-backdrop-filter: blur(22px) saturate(215%) contrast(1.08) brightness(1.08);
+    backdrop-filter: blur(22px) saturate(215%) contrast(1.08) brightness(1.08);
+    box-shadow:
+      inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+      0 14px 34px -10px rgba(0, 0, 0, 0.58);
+  }
+
+  .liquid-glass-window {
+    -webkit-backdrop-filter: blur(30px) saturate(235%) contrast(1.07) brightness(1.05);
+    backdrop-filter: blur(30px) saturate(235%) contrast(1.07) brightness(1.05);
+    box-shadow:
+      inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1.5px 1px 0 rgba(255, 255, 255, 0.34),
+      0 22px 52px -14px rgba(15, 23, 42, 0.24),
+      0 6px 18px -6px rgba(15, 23, 42, 0.10);
+  }
+
+  .dark .liquid-glass-window {
+    -webkit-backdrop-filter: blur(30px) saturate(235%) contrast(1.10) brightness(1.08);
+    backdrop-filter: blur(30px) saturate(235%) contrast(1.10) brightness(1.08);
+    box-shadow:
+      inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.36),
+      inset 0 -1.5px 1px 0 rgba(255, 255, 255, 0.10),
+      0 26px 60px -14px rgba(0, 0, 0, 0.72);
+  }
+
+  .liquid-glass-highlight {
+    box-shadow:
+      inset 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.88),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.28),
+      0 12px 32px -10px rgba(15, 23, 42, 0.16);
+  }
+
+  .dark .liquid-glass-highlight {
+    box-shadow:
+      inset 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.34),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+      0 16px 38px -12px rgba(0, 0, 0, 0.60);
+  }
+
+  .liquid-glass-button {
+    -webkit-backdrop-filter: blur(18px) saturate(200%) contrast(1.05);
+    backdrop-filter: blur(18px) saturate(200%) contrast(1.05);
+    box-shadow:
+      inset 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.78),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.22),
+      0 6px 18px -6px rgba(15, 23, 42, 0.16);
+  }
+
+  .dark .liquid-glass-button {
+    box-shadow:
+      inset 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.30),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+      0 8px 20px -6px rgba(0, 0, 0, 0.52);
+  }
+
+  /* Directional Specular Curved Rim Highlight + Chromatic Dispersion Ring */
+  .liquid-glass-surface::after,
+  .liquid-glass-window::after,
+  .liquid-glass-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(
+      138deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(186, 230, 253, 0.55) 22%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(196, 181, 253, 0.22) 76%,
+      rgba(255, 255, 255, 0.62) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .dark .liquid-glass-surface::after,
+  .dark .liquid-glass-window::after,
+  .dark .liquid-glass-button::after {
+    background: linear-gradient(
+      138deg,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(125, 211, 252, 0.24) 24%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(196, 181, 253, 0.14) 78%,
+      rgba(255, 255, 255, 0.26) 100%
+    );
+  }
+}
